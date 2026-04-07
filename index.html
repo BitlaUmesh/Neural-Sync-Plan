@@ -13,6 +13,7 @@
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -45,12 +46,25 @@
     }
   </script>
   <style>
+    :root {
+      --bg-main: #070b12;
+      --bg-soft: #0d1117;
+      --bg-card: rgba(22, 27, 34, 0.7);
+      --border-soft: rgba(139, 148, 158, 0.25);
+      --text-main: #e6edf3;
+      --text-soft: #9aa4b2;
+      --accent-cyan: #00e7ff;
+      --accent-indigo: #8b5cf6;
+      --accent-emerald: #34d399;
+    }
+
     body {
-      background-color: #0d1117;
-      color: #c9d1d9;
+      background-color: var(--bg-main);
+      color: var(--text-main);
       background-image: 
-        radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.04), transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(227, 211, 34, 0.03), transparent 25%);
+        radial-gradient(circle at 12% 10%, rgba(0, 231, 255, 0.10), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(139, 92, 246, 0.10), transparent 35%),
+        linear-gradient(180deg, #060a11 0%, #090d15 45%, #070b12 100%);
     }
 
     /* Grid background pattern */
@@ -80,6 +94,80 @@
     .glow-box-cyan { box-shadow: 0 0 20px rgba(0, 240, 255, 0.15); }
     .glow-box-cyan-intense { box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); border-color: #00f0ff; }
     .glow-border-error { box-shadow: inset 4px 0 0 #f85149, 0 0 15px rgba(248, 81, 73, 0.05); }
+    .surface-card {
+      background: linear-gradient(180deg, rgba(26, 33, 43, 0.75) 0%, rgba(16, 21, 30, 0.72) 100%);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(8px);
+    }
+    .surface-card:hover {
+      border-color: rgba(0, 231, 255, 0.35);
+      box-shadow: 0 14px 40px rgba(1, 10, 20, 0.45), 0 0 20px rgba(0, 231, 255, 0.1);
+      transform: translateY(-2px);
+      transition: all .25s ease;
+    }
+    .section-title {
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+      background: linear-gradient(90deg, var(--accent-cyan), #67e8f9);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+    .nav-link.active {
+      color: #ffffff;
+    }
+    .progress-indicator {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100%;
+      z-index: 60;
+      height: 2px;
+      background: transparent;
+    }
+    .progress-indicator > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+      box-shadow: 0 0 15px rgba(0, 231, 255, 0.4);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section[id] .rounded-xl.border,
+    section[id] .rounded-2xl.border {
+      background: linear-gradient(180deg, rgba(22, 27, 34, 0.72) 0%, rgba(14, 19, 27, 0.75) 100%);
+      border-color: var(--border-soft);
+      backdrop-filter: blur(8px);
+    }
+    section[id] .rounded-xl.border:hover,
+    section[id] .rounded-2xl.border:hover {
+      border-color: rgba(0, 231, 255, 0.35);
+      box-shadow: 0 14px 40px rgba(1, 10, 20, 0.45), 0 0 20px rgba(0, 231, 255, 0.1);
+      transition: all .25s ease;
+    }
 
     .diff-remove { background-color: rgba(248, 81, 73, 0.15); border-left: 2px solid #f85149; }
     .diff-add { background-color: rgba(63, 185, 80, 0.15); border-left: 2px solid #3fb950; }
@@ -124,10 +212,13 @@
         Neural-Sync
       </div>
       <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-gray-400">
-        <a href="#problem" class="hover:text-white transition-colors">The Problem</a>
-        <a href="#architecture" class="hover:text-white transition-colors">Privacy Pivot</a>
-        <a href="#demo" class="hover:text-white transition-colors">Demo</a>
-        <a href="#roadmap" class="hover:text-white transition-colors">Roadmap</a>
+        <a href="#problem" class="nav-link hover:text-white transition-colors">Problem</a>
+        <a href="#architecture" class="nav-link hover:text-white transition-colors">Architecture</a>
+        <a href="#demo" class="nav-link hover:text-white transition-colors">Flow</a>
+        <a href="#technologies" class="nav-link hover:text-white transition-colors">Tech Stack</a>
+        <a href="#value" class="nav-link hover:text-white transition-colors">Value</a>
+        <a href="#roadmap" class="nav-link hover:text-white transition-colors">Roadmap</a>
+        <a href="#special" class="nav-link hover:text-white transition-colors">Special</a>
       </div>
       <a href="https://github.com" target="_blank" class="px-4 py-1.5 text-sm font-semibold rounded-md bg-white text-black hover:bg-gray-200 transition-colors flex items-center gap-2">
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
@@ -135,6 +226,7 @@
       </a>
     </div>
   </nav>
+  <div class="progress-indicator"><span id="scroll-progress"></span></div>
 
   <!-- Hero Section -->
   <section class="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-12 px-6 overflow-hidden">
@@ -145,13 +237,13 @@
         <span class="w-1.5 h-1.5 rounded-full bg-neon-cyan mr-2 animate-pulse"></span> Open Protocol
       </div>
       
-      <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+      <h1 class="section-title text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
         Stop Resolving Strings.<br/>
         <span class="text-neon-cyan glow-cyan">Start Synthesizing Intent.</span>
       </h1>
       
-      <p class="text-lg md:text-xl text-gray-400 max-w-3xl mb-12 font-light leading-relaxed">
-        Neural-Sync: Autonomous, Zero-Trust Git merge conflict resolution natively integrated into VS Code.
+      <p class="text-lg md:text-xl text-gray-300 max-w-3xl mb-12 font-light leading-relaxed">
+        Neural-Sync is an enterprise-grade conflict synthesis system that understands both branches, preserves architectural intent, and resolves merges securely within VS Code.
       </p>
 
       <!-- Video Mockup -->
@@ -275,6 +367,126 @@
         </div>
 
       </div>
+
+      <!-- Detailed Architecture Flow -->
+      <div class="mt-16 rounded-2xl border border-ide-border bg-ide-background/30 p-8 md:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
+          <div>
+            <p class="text-neon-cyan/80 font-mono text-xs uppercase tracking-widest mb-2">Detailed architecture</p>
+            <h3 class="text-3xl md:text-4xl text-white font-extrabold tracking-tight">How + Why the System Works</h3>
+            <p class="text-gray-400 mt-3 max-w-3xl">This flow chart explains exactly what happens from the moment a conflict appears in VS Code to the moment the final merged code is injected—along with the reason each step exists.</p>
+          </div>
+          <div class="rounded-xl border border-ide-border bg-ide-panel px-5 py-4">
+            <p class="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-1">Design goals</p>
+            <p class="text-sm text-gray-300"><span class="text-white font-semibold">Low IDE overhead</span>, <span class="text-white font-semibold">schema-controlled output</span>, <span class="text-white font-semibold">local-first privacy</span>, <span class="text-white font-semibold">fast developer loop</span>.</p>
+          </div>
+        </div>
+
+        <!-- Detailed flow chart -->
+        <div class="rounded-xl border border-ide-border bg-ide-darker p-6 overflow-auto">
+          <p class="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Architecture flow chart</p>
+          <div class="mermaid text-gray-300 text-xs leading-relaxed">
+flowchart TD
+  Dev["Developer_in_VSCode"] --> Doc["Active_document (conflicted_file)"]
+  Doc --> Tripwire["Tripwire_listener (onDidChangeTextDocument + debounce)"]
+  Tripwire --> Detect{"Conflict_markers_present?"}
+  Detect -->|"No"| Noop["Do_nothing (avoid_noise)"]
+  Detect -->|"Yes"| UI["Show_Webview_prompt + capture_user_intent"]
+
+  UI --> Extract["Extract_ours_theirs_context"]
+  Extract --> WhyExtract["Why: surrounding_context_preserves_functional_intent"]
+  Extract --> Pack["Build_strict_payload (JSON schema)"]
+  Pack --> WhySchema["Why: schema_blocks_injection_and_enforces_machine_readability"]
+
+  Pack --> Policy{"Policy_mode?"}
+  Policy -->|"Local_only"| Local["Local_inference (Ollama_on_device)"]
+  Policy -->|"Cloud_allowed"| Cloud["Cloud_inference (Groq_LLM_prototype)"]
+  Policy --> WhyPolicy["Why: enterprise_zero-trust_demands_code_sovereignty"]
+
+  Local --> Infer["LLM_generates_hybrid_resolution"]
+  Cloud --> Infer
+  Infer --> Guard["Guardrails (schema_validation + sanity_checks)"]
+  Guard --> WhyGuard["Why: prevents_invalid_code_and_untrusted_format"]
+
+  Guard --> Return["Return_resolution_to_extension"]
+  Return --> Apply["Apply_edit (replace_conflict_region + strip_markers)"]
+  Apply --> WhyApply["Why: one-click_workflow_and_no_manual_copy_paste"]
+  Apply --> Result["Developer_reviews_result_in_editor"]
+  Result --> EndNode["End"]
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-ide-border bg-ide-panel p-6 mt-6">
+          <p class="text-xs text-gray-500 uppercase tracking-widest font-semibold mb-4">Detailed flow narration (how and why)</p>
+          <ol class="text-sm text-gray-300 space-y-2 list-decimal list-inside">
+            <li><span class="text-white font-semibold">Tripwire monitors editor changes</span> with debounce, so detection is fast without slowing typing.</li>
+            <li><span class="text-white font-semibold">Conflict decision gate</span> checks for raw markers like `<<<<<<< HEAD` to avoid false triggers.</li>
+            <li><span class="text-white font-semibold">UI prompt appears only on valid conflicts</span>, giving the developer explicit control over resolution.</li>
+            <li><span class="text-white font-semibold">Context extraction</span> captures ours/theirs plus nearby logic to preserve architectural meaning.</li>
+            <li><span class="text-white font-semibold">Strict JSON payload creation</span> normalizes inputs for reliable backend and model behavior.</li>
+            <li><span class="text-white font-semibold">Policy routing</span> selects local-only inference or cloud prototype path based on security rules.</li>
+            <li><span class="text-white font-semibold">Inference synthesizes a hybrid</span>, combining feature logic and refactor improvements.</li>
+            <li><span class="text-white font-semibold">Guardrails validate output</span> before any editor changes, reducing invalid or unsafe merges.</li>
+            <li><span class="text-white font-semibold">Extension applies edit automatically</span>, replacing conflict blocks and removing Git markers.</li>
+            <li><span class="text-white font-semibold">Developer reviews final code</span> as a production-friendly candidate, not a raw concatenation.</li>
+          </ol>
+        </div>
+
+        <!-- Step-by-step explanation -->
+        <div class="grid lg:grid-cols-3 gap-6 mt-10">
+          <div class="rounded-xl border border-ide-border bg-ide-panel p-6">
+            <p class="text-neon-cyan font-mono text-xs uppercase tracking-wider mb-3">A) IDE layer (how)</p>
+            <ul class="text-gray-400 text-sm space-y-2">
+              <li><span class="text-white font-semibold">Tripwire listener</span> checks for `<<<<<<< HEAD` markers after edits (debounced to stay lightweight).</li>
+              <li><span class="text-white font-semibold">Webview prompt</span> appears only when a real conflict is detected.</li>
+              <li><span class="text-white font-semibold">Why</span>: keeps the workflow native, fast, and non-disruptive.</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-ide-border bg-ide-panel p-6">
+            <p class="text-neon-cyan font-mono text-xs uppercase tracking-wider mb-3">B) Middleware (why)</p>
+            <ul class="text-gray-400 text-sm space-y-2">
+              <li><span class="text-white font-semibold">Context shaping</span>: packages ours/theirs + surrounding code into a structured request.</li>
+              <li><span class="text-white font-semibold">Schema validation</span>: ensures predictable fields and safe output formatting.</li>
+              <li><span class="text-white font-semibold">Why</span>: models are powerful but must be constrained for correctness and security.</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-neon-cyan/40 bg-ide-darker p-6 glow-box-cyan">
+            <p class="text-neon-cyan font-mono text-xs uppercase tracking-wider mb-3">C) Inference engine (result)</p>
+            <ul class="text-gray-300 text-sm space-y-2">
+              <li><span class="text-white font-semibold">Synthesis</span>: combines both intents (feature logic + refactor improvements).</li>
+              <li><span class="text-white font-semibold">Guardrails</span>: validates response structure before injection.</li>
+              <li><span class="text-white font-semibold">Why</span>: delivers a production-friendly merge candidate with minimal human rework.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proposed Idea -->
+  <section id="idea" class="py-24 px-6 bg-ide-background border-b border-ide-border">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-4xl md:text-5xl text-white font-extrabold tracking-tight mb-4">Proposed Idea</h2>
+        <p class="text-lg text-gray-400 max-w-3xl mx-auto">Neural-Sync resolves intent conflicts, not just text conflicts. It intelligently combines business logic from one branch and structural/code-quality improvements from the other.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-xl border border-ide-border bg-ide-panel p-6">
+          <p class="text-neon-cyan font-mono text-xs uppercase tracking-wider mb-3">01 Detect</p>
+          <h3 class="text-white font-bold text-xl mb-2">Tripwire in IDE</h3>
+          <p class="text-gray-400">A VS Code extension continuously listens for merge markers and activates only when needed, keeping developer overhead low.</p>
+        </div>
+        <div class="rounded-xl border border-ide-border bg-ide-panel p-6">
+          <p class="text-neon-cyan font-mono text-xs uppercase tracking-wider mb-3">02 Reason</p>
+          <h3 class="text-white font-bold text-xl mb-2">Context-Aware Synthesis</h3>
+          <p class="text-gray-400">Backend middleware packages local and incoming code, surrounding context, and intent signals to produce a coherent merged output.</p>
+        </div>
+        <div class="rounded-xl border border-neon-cyan/40 bg-ide-darker p-6 glow-box-cyan">
+          <p class="text-neon-cyan font-mono text-xs uppercase tracking-wider mb-3">03 Inject</p>
+          <h3 class="text-white font-bold text-xl mb-2">One-Click Resolution</h3>
+          <p class="text-gray-300">The synthesized code is returned to the editor, conflict markers are removed, and the developer gets a production-friendly merge candidate instantly.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -301,6 +513,20 @@
            <svg class="w-4 h-4 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
            Resolve with Neural-Sync
          </button>
+      </div>
+
+      <!-- Raw Conflict Preview -->
+      <div class="mx-4 mt-4 rounded-lg border border-yellow-500/30 bg-yellow-500/5 overflow-hidden">
+        <div class="px-3 py-2 text-[11px] uppercase tracking-wider font-semibold text-yellow-300 bg-yellow-500/10 border-b border-yellow-500/20">
+          Raw Git Conflict (Before Neural-Sync)
+        </div>
+        <div class="p-3 font-mono text-xs text-gray-300 whitespace-pre overflow-auto">
+<span class="text-red-300">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+const total = items.reduce((acc, item) =&gt; acc + (item.price * (item.quantity || 1)), 0);
+<span class="text-yellow-300">=======</span>
+const total = items.reduce((acc, item) =&gt; acc + item.price, 0);
+<span class="text-green-300">&gt;&gt;&gt;&gt;&gt;&gt;&gt; incoming/main</span>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-ide-border h-[450px]">
@@ -351,6 +577,54 @@
             <div id="synthesis-code" class="hidden h-full"></div>
             
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technologies and Tools -->
+  <section id="technologies" class="py-24 px-6 bg-[#0a0d12] border-y border-ide-border">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-4xl md:text-5xl text-white font-extrabold tracking-tight mb-4">Used Technologies & Tools</h2>
+        <p class="text-lg text-gray-400">A practical stack built for IDE integration, secure orchestration, and scalable inference.</p>
+      </div>
+      <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+        <div class="rounded-xl border border-ide-border bg-ide-panel p-6">
+          <h3 class="text-white font-bold mb-3">Frontend</h3>
+          <ul class="text-gray-400 text-sm space-y-2">
+            <li>TypeScript</li>
+            <li>VS Code Extension API</li>
+            <li>Webview UI</li>
+            <li>Debounced conflict listener</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-ide-border bg-ide-panel p-6">
+          <h3 class="text-white font-bold mb-3">Backend</h3>
+          <ul class="text-gray-400 text-sm space-y-2">
+            <li>Python FastAPI</li>
+            <li>Pydantic validation</li>
+            <li>CORS security controls</li>
+            <li>Localhost orchestration APIs</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-ide-border bg-ide-panel p-6">
+          <h3 class="text-white font-bold mb-3">AI Runtime</h3>
+          <ul class="text-gray-400 text-sm space-y-2">
+            <li>Groq (prototype inference)</li>
+            <li>Ollama (local inference path)</li>
+            <li>Code-specialized LLMs</li>
+            <li>Strict structured response schema</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neon-cyan/40 bg-ide-darker p-6">
+          <h3 class="text-white font-bold mb-3">Engineering</h3>
+          <ul class="text-gray-300 text-sm space-y-2">
+            <li>Git conflict workflows</li>
+            <li>Node.js + npm tooling</li>
+            <li>Uvicorn development server</li>
+            <li>Vercel deployment (earlier setup)</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -420,6 +694,81 @@
     </div>
   </section>
 
+  <!-- Future Scope and Further Development -->
+  <section id="future" class="py-24 px-6 bg-ide-background border-b border-ide-border">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8">
+      <div class="rounded-2xl border border-ide-border bg-ide-panel p-8">
+        <h2 class="text-3xl md:text-4xl text-white font-extrabold mb-6">Future Scope</h2>
+        <ul class="space-y-3 text-gray-400">
+          <li>AST-aware semantic merges across function, class, and module boundaries.</li>
+          <li>Cross-file dependency reasoning for large refactor conflict scenarios.</li>
+          <li>Enterprise policy controls for local-only, hybrid, and regulated setups.</li>
+          <li>Pre-injection quality gates with lint/type/test signal checks.</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-neon-cyan/40 bg-ide-darker p-8">
+        <h2 class="text-3xl md:text-4xl text-white font-extrabold mb-6">Further Developments</h2>
+        <ul class="space-y-3 text-gray-300">
+          <li>Confidence scoring with explainable “why this merge” summary.</li>
+          <li>Conflict batch resolution for multi-block and multi-file merges.</li>
+          <li>WebGPU and hardware-accelerated local inference pipelines.</li>
+          <li>Project memory for consistent resolution style across repositories.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value and Advantages -->
+  <section id="value" class="py-24 px-6 bg-ide-background border-b border-ide-border">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8">
+      <div class="rounded-2xl border border-ide-border bg-ide-panel p-8">
+        <h2 class="text-3xl md:text-4xl text-white font-extrabold mb-6">How Neural-Sync is Useful</h2>
+        <div class="space-y-4 text-gray-400">
+          <p><span class="text-white font-semibold">For developers:</span> reduces merge-conflict fatigue, lowers manual rework, and keeps resolution in the same IDE flow.</p>
+          <p><span class="text-white font-semibold">For teams:</span> fewer integration bottlenecks, cleaner PR reviews, and faster release readiness.</p>
+          <p><span class="text-white font-semibold">For organizations:</span> supports enterprise security expectations by enabling local-first resolution workflows.</p>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-neon-cyan/40 bg-ide-darker p-8">
+        <h2 class="text-3xl md:text-4xl text-white font-extrabold mb-6">Advantages</h2>
+        <ul class="space-y-3 text-gray-300">
+          <li>Intent-aware synthesis instead of naive text selection.</li>
+          <li>One-click, IDE-native conflict resolution experience.</li>
+          <li>Automatic conflict marker cleanup and code injection.</li>
+          <li>Local inference path for zero-trust and IP-sensitive environments.</li>
+          <li>Scalable roadmap toward AST-driven semantic merging.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Makes It Special -->
+  <section id="special" class="py-24 px-6 bg-[#0a0d12] border-b border-ide-border">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-4xl md:text-5xl text-white font-extrabold tracking-tight mb-4">What Makes Neural-Sync Special</h2>
+        <p class="text-lg text-gray-400 max-w-3xl mx-auto">Built not as another merge viewer, but as a conflict synthesis engine tailored for real engineering pressure and enterprise constraints.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-xl border border-ide-border bg-ide-panel p-6">
+          <p class="text-neon-yellow font-mono text-xs uppercase tracking-widest mb-3">Differentiator 01</p>
+          <h3 class="text-white font-bold text-xl mb-2">Semantic Resolution</h3>
+          <p class="text-gray-400">Neural-Sync combines competing intents into a coherent final implementation instead of forcing binary choices.</p>
+        </div>
+        <div class="rounded-xl border border-ide-border bg-ide-panel p-6">
+          <p class="text-neon-yellow font-mono text-xs uppercase tracking-widest mb-3">Differentiator 02</p>
+          <h3 class="text-white font-bold text-xl mb-2">Zero-Friction Workflow</h3>
+          <p class="text-gray-400">The entire flow stays inside VS Code, preserving developer momentum and reducing operational noise.</p>
+        </div>
+        <div class="rounded-xl border border-neon-cyan/40 bg-ide-darker p-6 glow-box-cyan">
+          <p class="text-neon-yellow font-mono text-xs uppercase tracking-widest mb-3">Differentiator 03</p>
+          <h3 class="text-white font-bold text-xl mb-2">Privacy Pivot</h3>
+          <p class="text-gray-300">Designed to evolve into full local, air-gapped inference for organizations where code sovereignty is non-negotiable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Team & Origin -->
   <footer class="py-16 px-6 text-center text-gray-500 text-sm bg-ide-background relative border-t border-ide-border">
     <div class="max-w-3xl mx-auto flex flex-col items-center">
@@ -436,11 +785,17 @@
   <!-- Interactive Script -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      if (window.mermaid) {
+        mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+      }
       const resolveBtn = document.getElementById('resolve-btn');
       const emptyState = document.getElementById('synthesis-empty');
       const codeState = document.getElementById('synthesis-code');
       const badgeStatus = document.getElementById('synthesis-badge');
       const sPanel = document.getElementById('synthesis-panel');
+      const progressBar = document.getElementById('scroll-progress');
+      const pageSections = Array.from(document.querySelectorAll('section[id]'));
+      const navLinks = Array.from(document.querySelectorAll('a.nav-link'));
       
       const finalSyntax = `<span class="text-ide-comment">// Neural-Sync detected functional pattern & retained quantity logic.</span>
 <span class="text-ide-keyword">export function</span> <span class="text-ide-function">calculateTotal</span>(items: CartItem[]) {
@@ -482,6 +837,37 @@
           
         }, 1500);
       });
+
+      // Section reveal animation on scroll
+      pageSections.forEach((section) => section.classList.add('reveal'));
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('in-view');
+        });
+      }, { threshold: 0.15 });
+      pageSections.forEach((section) => revealObserver.observe(section));
+
+      // Active nav state and reading progress
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const currentId = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+          });
+        });
+      }, { threshold: 0.45 });
+      pageSections.forEach((section) => sectionObserver.observe(section));
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const scrollTop = doc.scrollTop || document.body.scrollTop;
+        const scrollHeight = doc.scrollHeight - doc.clientHeight;
+        const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+      }
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
 
       // Simple HTML Typewriter
       function typeHTML(element, html, speed) {
